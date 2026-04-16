@@ -1,8 +1,5 @@
 {
   "version": 2,
-  "buildCommand": "npm run build --prefix frontend",
-  "installCommand": "npm install --prefix frontend && pip install -r backend/requirements.txt",
-  "framework": "angular",
   "builds": [
     {
       "src": "frontend/package.json",
@@ -12,7 +9,7 @@
       }
     },
     {
-      "src": "backend/config/wsgi.py",
+      "src": "backend/requirements.txt",
       "use": "@vercel/python",
       "config": {
         "maxLambdaSize": "50mb",
@@ -22,15 +19,11 @@
   ],
   "routes": [
     {
-      "src": "/api/(.*)",
+      "src": "/prompts(.*)",
       "dest": "backend/config/wsgi.py"
     },
     {
-      "src": "/prompts/(.*)",
-      "dest": "backend/config/wsgi.py"
-    },
-    {
-      "src": "/admin/(.*)",
+      "src": "/admin(.*)",
       "dest": "backend/config/wsgi.py"
     },
     {
@@ -38,18 +31,5 @@
       "dest": "frontend/dist/ai-prompt-library-frontend/index.html",
       "status": 200
     }
-  ],
-  "env": {
-    "DJANGO_SECRET_KEY": "@DJANGO_SECRET_KEY",
-    "DJANGO_DEBUG": "false",
-    "DJANGO_ALLOWED_HOSTS": ".vercel.app",
-    "USE_POSTGRES": "false",
-    "PYTHONUNBUFFERED": "1"
-  },
-  "functions": {
-    "backend/**": {
-      "includeFiles": "backend/**",
-      "excludeFiles": "backend/venv/**"
-    }
-  }
+  ]
 }
