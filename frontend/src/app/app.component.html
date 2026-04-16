@@ -1,0 +1,13 @@
+<main class="app-shell">
+  <header class="topbar">
+    <h1>AI Prompt Library</h1>
+    <nav>
+      <a routerLink="/prompts" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Prompts</a>
+      <a routerLink="/add-prompt" routerLinkActive="active">Add Prompt</a>
+    </nav>
+  </header>
+
+  <section class="content">
+    <router-outlet></router-outlet>
+  </section>
+</main>

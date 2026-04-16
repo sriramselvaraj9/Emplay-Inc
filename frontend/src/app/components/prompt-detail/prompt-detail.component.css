@@ -1,0 +1,35 @@
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 24px rgba(31, 31, 31, 0.06);
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.meta {
+  margin: 0 0 4px;
+  color: #5d5d5d;
+  font-weight: 600;
+}
+
+.content {
+  margin-top: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #0f6b5d;
+}
+
+.error {
+  color: #b42318;
+}

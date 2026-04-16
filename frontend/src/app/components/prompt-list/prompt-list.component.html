@@ -1,0 +1,15 @@
+<section class="card">
+  <h2>Saved Prompts</h2>
+
+  <p *ngIf="loading">Loading prompts...</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <ul *ngIf="!loading && !errorMessage && prompts.length">
+    <li *ngFor="let prompt of prompts">
+      <a [routerLink]="['/prompts', prompt.id]">{{ prompt.title }}</a>
+      <span class="badge" [ngClass]="complexityClass(prompt.complexity)">Complexity {{ prompt.complexity }}</span>
+    </li>
+  </ul>
+
+  <p *ngIf="!loading && !errorMessage && !prompts.length">No prompts yet. Add one to get started.</p>
+</section>

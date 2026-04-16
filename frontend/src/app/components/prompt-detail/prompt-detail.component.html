@@ -1,0 +1,12 @@
+<section class="card">
+  <p *ngIf="loading">Loading prompt details...</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <article *ngIf="!loading && !errorMessage && prompt">
+    <h2>{{ prompt.title }}</h2>
+    <p class="meta">Complexity: {{ prompt.complexity }}</p>
+    <p class="meta">Views: {{ prompt.view_count ?? 0 }}</p>
+    <p class="content">{{ prompt.content }}</p>
+    <a routerLink="/prompts" class="back">Back to prompts</a>
+  </article>
+</section>

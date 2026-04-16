@@ -1,0 +1,23 @@
+<section class="card">
+  <h2>Add New Prompt</h2>
+
+  <form [formGroup]="promptForm" (ngSubmit)="submit()" novalidate>
+    <label for="title">Title</label>
+    <input id="title" type="text" formControlName="title" placeholder="Cyberpunk City" />
+    <p class="error" *ngIf="title?.touched && title?.errors?.['required']">Title is required.</p>
+    <p class="error" *ngIf="title?.touched && title?.errors?.['minlength']">Title must be at least 3 characters.</p>
+
+    <label for="content">Content</label>
+    <textarea id="content" rows="6" formControlName="content" placeholder="Describe the full image prompt..."></textarea>
+    <p class="error" *ngIf="content?.touched && content?.errors?.['required']">Content is required.</p>
+    <p class="error" *ngIf="content?.touched && content?.errors?.['minlength']">Content must be at least 20 characters.</p>
+
+    <label for="complexity">Complexity (1-10)</label>
+    <input id="complexity" type="number" formControlName="complexity" min="1" max="10" />
+    <p class="error" *ngIf="complexity?.touched && (complexity?.errors?.['min'] || complexity?.errors?.['max'])">Complexity must be between 1 and 10.</p>
+
+    <p class="error" *ngIf="serverError">{{ serverError }}</p>
+
+    <button type="submit">Save Prompt</button>
+  </form>
+</section>

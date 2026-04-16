@@ -1,0 +1,67 @@
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 10px;
+}
+
+.topbar nav a {
+  text-decoration: none;
+  color: #1f1f1f;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f0ece1;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.topbar nav a:hover {
+  transform: translateY(-1px);
+  background: #e8e2d3;
+}
+
+.topbar nav a.active {
+  background: #0f6b5d;
+  color: #fff;
+}
+
+.content {
+  animation: reveal 260ms ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
